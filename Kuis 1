@@ -1,0 +1,40 @@
+# Kelas induk
+class Karyawan:
+    def __init__(self, nama, gaji):
+        self.nama = nama
+        self.gaji = gaji
+
+    def hitung_bonus(self):
+        # Akan dioverride di subclass
+        return 0
+
+# Kelas turunan untuk karyawan tetap
+class KaryawanTetap(Karyawan):
+    def hitung_bonus(self):
+        return self.gaji * 0.10  # Bonus 10%
+
+# Kelas turunan untuk karyawan kontrak
+class KaryawanKontrak(Karyawan):
+    def hitung_bonus(self):
+        return self.gaji * 0.05  # Bonus 5%
+
+# --- Program utama ---
+if __name__ == "__main__":
+    # Daftar karyawan
+    karyawan_list = [
+        KaryawanTetap("Budi", 8000000),
+        KaryawanKontrak("Sita", 6000000)
+    ]
+
+    total_bonus = 0
+
+    print("=== Daftar Bonus Karyawan ===")
+    for k in karyawan_list:
+        bonus = k.hitung_bonus()
+        total_bonus += bonus
+        print(f"Nama: {k.nama}")
+        print(f"Jenis: {k.__class__.__name__}")
+        print(f"Gaji: Rp{k.gaji:,.0f}")
+        print(f"Bonus: Rp{bonus:,.0f}\n")
+
+    print(f"Total Bonus Semua Karyawan: Rp{total_bonus:,.0f}")
